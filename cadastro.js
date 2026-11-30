@@ -26,7 +26,6 @@ async function lookupAddress() {
       cepStatus.classList.add("field-error");
       return;
     }
-
     document.querySelector("#registration-street").value = address.logradouro || "";
     document.querySelector("#registration-neighborhood").value = address.bairro || "";
     document.querySelector("#registration-city").value = address.localidade || "";
@@ -121,8 +120,8 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
-    form.reset();
-    showFeedback("Cadastro iniciado! Confira sua caixa de entrada e confirme seu e-mail para ativar a conta.");
+    sessionStorage.setItem("la-pending-confirmation-email", data.user?.email || email);
+    window.location.assign(appUrl("confirmar-email.html"));
   } catch (error) {
     showFeedback("Ocorreu um erro ao criar sua conta. Tente novamente.", true);
     console.error("Falha inesperada no cadastro:", error);
